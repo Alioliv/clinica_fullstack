@@ -4,6 +4,8 @@ import cors from "cors"
 import { authRouter } from './routes/auth';
 import { usuarioRouter } from './routes/usuario';
 import { exameRouter } from './routes/exame';
+import consultaRoutes from './routes/consulta';
+
 
 const app = express();
 app.use(express.json())
@@ -22,6 +24,7 @@ app.use(auth)
 
 app.use(usuarioRouter)
 app.use(exameRouter)
+app.use(consultaRoutes)
 
 app.listen(port, () => {
   console.log("Servidor ta de pé :p")

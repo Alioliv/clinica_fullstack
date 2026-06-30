@@ -17,7 +17,8 @@ import DashboardLayout from './layouts/DashboardLayout';
 import MedicalRecordList from './components/MedicalRecordList';
 import RegisterFormPatient from './components/RegisterFormPatient';
 import ConsultationForm from './components/ConsultationForm';
-import RegisterFormExame from './components/RegisterFormExams';
+import ExamsForm from './components/ExamsForm';
+import PatientDetails from './components/PatientDetails';
 
 
 const router = createBrowserRouter([
@@ -37,7 +38,8 @@ const router = createBrowserRouter([
       { path: "/prontuarios", element: <MedicalRecordList /> },
       { path: "/pacientes", element: <RegisterFormPatient /> },
       { path: "/consultas", element: <ConsultationForm /> },
-      { path: "/exames", element: <RegisterFormExame /> }
+      { path: "/exames", element: <ExamsForm /> },
+      { path: "/paciente/:id", element: <PatientDetails /> },
     ]
   }
 ]);
