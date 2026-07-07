@@ -2,6 +2,7 @@ import { useState, useEffect } from "react"
 import axios from "axios"
 import { FaUserAlt } from 'react-icons/fa'
 import { Link } from "react-router"
+import AllergyBadge from "../AllergyBadge"
 
 const PatientsList = () => {
     const [patients, setPatients] = useState([])
@@ -94,7 +95,11 @@ const PatientsList = () => {
                                             <FaUserAlt size={20} />
                                         </div>
                                         <div>
-                                            <p className="font-semibold text-gray-800">{patient.fullName}</p>
+                                            <p className="font-semibold text-gray-800 flex items-center gap-2 flex-wrap">
+                                                {patient.fullName}
+                                                {/* Feature nova: Indicador de alergias em destaque */}
+                                                <AllergyBadge allergies={patient.allergies} />
+                                            </p>
                                             <p className="text-sm text-gray-600">{patient.email}</p>
                                             <p className="text-sm text-gray-600">{patient.phone}</p>
                                         </div>

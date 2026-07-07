@@ -1,1 +1,10 @@
 @import "tailwindcss";
+
+/* Feature: Dark Mode
+   No Tailwind v4 o dark mode não usa mais "tailwind.config.js" — a
+   configuração agora é feita direto no CSS com @custom-variant.
+   Essa linha diz ao Tailwind: "sempre que eu usar a classe dark:algumacoisa,
+   aplique esse estilo quando existir um elemento com a classe .dark
+   em algum ancestral (ou no próprio elemento)". */
+@custom-variant dark (&:where(.dark, .dark *));
+
