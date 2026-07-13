@@ -19,23 +19,26 @@ enum Role {
 }
 
 model Usuario {
-  id     Int     @id @default(autoincrement())
-  email  String  @unique
-  nome   String?
-  senha  String
-  role   Role    @default(USER)
-  tokens Token[]
+  id         Int          @id @default(autoincrement())
+  email      String       @unique
+  nome       String?
+  senha      String
+  role       Role         @default(USER)
+  tokens     Token[]
+  Prontuario Prontuario[]
 
   @@map("usuario")
 }
 
 model Exame {
-  id         Int      @id @default(autoincrement())
-  tipo_exame String
-  valor      Decimal
-  descricao  String
-  resultado  String
-  data_exame DateTime
+  id          Int      @id @default(autoincrement())
+  tipo_exame  String
+  valor       Decimal
+  descricao   String
+  resultado   String
+  data_exame  DateTime
+  paciente_id Int
+  paciente    Paciente @relation(fields: [paciente_id], references: [id])
 
   @@map("exame")
 }
@@ -83,17 +86,43 @@ model Consulta {
 }
 
 model Paciente {
-  id              Int          @id @default(autoincrement())
-  nome            String
-  cpf             String
-  telefone        String
-  email           String
-  data_nascimento DateTime
-  sexo            String
-  responsavel     String?
-  Prontuario      Prontuario[]
-  Consulta        Consulta[]
-  Exame           Exame[]
+  id                 Int          @id @default(autoincrement())
+  nome               String
+  cpf                String
+  rg                 String?
+  estado_civil       String?
+  telefone           String
+  email              String
+  data_nascimento    DateTime
+  sexo               String
+  naturalidade       String?
+  responsavel        String?
+
+  // contato de emergência
+  contato_emergencia String?
+
+  // saúde
+  alergias           String?
+  cuidados_especiais String?
+
+  // convênio
+  convenio           String?
+  numero_convenio    String?
+  validade_convenio  DateTime?
+
+  // endereço
+  cep                String?
+  rua                String?
+  numero             String?
+  complemento        String?
+  bairro             String?
+  cidade             String?
+  estado             String?
+  referencia         String?
+
+  Prontuario         Prontuario[]
+  Consulta           Consulta[]
+  Exame              Exame[]
 
   @@map("paciente")
 }

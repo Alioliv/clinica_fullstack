@@ -1,12 +1,12 @@
 import { Router } from "express"
 import { consultaController } from "../controllers/ConsultaController"
 
-// Importa o seu middleware de auth — ajusta o nome se for diferente
-import { authMiddleware } from "../middleware/auth"
+
+import { auth } from "../middleware/auth"
 
 const router = Router()
 
-router.use(authMiddleware)
+router.use(auth)
 
 router.get("/", (req, res) => consultaController.listarTodasConsultas(req, res))
 router.get("/paciente/:pacienteId", (req, res) => consultaController.buscarConsultasPorPaciente(req, res))

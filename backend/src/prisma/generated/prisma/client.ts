@@ -52,12 +52,22 @@ export type Usuario = Prisma.UsuarioModel
  */
 export type Exame = Prisma.ExameModel
 /**
+ * Model Token
+ * 
+ */
+export type Token = Prisma.TokenModel
+/**
+ * Model Prontuario
+ * 
+ */
+export type Prontuario = Prisma.ProntuarioModel
+/**
  * Model Consulta
  * 
  */
 export type Consulta = Prisma.ConsultaModel
 /**
- * Model Token
+ * Model Paciente
  * 
  */
-export type Token = Prisma.TokenModel
+export type Paciente = Prisma.PacienteModel

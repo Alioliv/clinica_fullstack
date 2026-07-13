@@ -5,6 +5,7 @@ import { authRouter } from './routes/auth';
 import { usuarioRouter } from './routes/usuario';
 import { exameRouter } from './routes/exame';
 import consultaRoutes from './routes/consulta';
+import { pacienteRouter } from './routes/paciente';
 
 
 const app = express();
@@ -25,6 +26,7 @@ app.use(auth)
 app.use(usuarioRouter)
 app.use(exameRouter)
 app.use(consultaRoutes)
+app.use(pacienteRouter)
 
 app.listen(port, () => {
   console.log("Servidor ta de pé :p")

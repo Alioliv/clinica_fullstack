@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
-import axios from 'axios'
 import { toast } from 'react-toastify'
+import apiClient from '../../api/api'
 
 import { IMaskInput } from 'react-imask';
 
@@ -151,7 +151,7 @@ function RegisterFormPatient() {
         setIsSaving(true)
 
         try {
-            await axios.post("http://localhost:3000/patients", formData)
+           await apiClient.post("/pacientes", formData)
 
             toast.success("Paciente cadastrado com sucesso!", {
                 autoClose: 2000,
